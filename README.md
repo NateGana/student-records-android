@@ -46,3 +46,7 @@ When the app is first installed, the database is created with 5 sample students 
 ## Gradle Setup
 
 Room 2.8.5 and KSP 2.3.13 are added through the version catalog in `gradle/libs.versions.toml`. Only the Team Leader changes Gradle files.
+
+## Team Motto
+
+Team motto: TBD
