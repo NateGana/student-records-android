@@ -6,6 +6,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import android.content.res.Configuration
+import com.example.studentrecords.ui.theme.StudentRecordsTheme
 
 @Composable
 fun DeleteConfirmDialog(
@@ -28,8 +30,18 @@ fun DeleteConfirmDialog(
     )
 }
 
-@Preview
+@Preview(name = "Light")
 @Composable
-private fun DeleteConfirmDialogPreview() {
-    DeleteConfirmDialog(studentName = "Juan Dela Cruz", onConfirm = {}, onDismiss = {})
+private fun DeleteConfirmDialogLightPreview() {
+    StudentRecordsTheme(darkTheme = false) {
+        DeleteConfirmDialog(studentName = "Juan Dela Cruz", onConfirm = {}, onDismiss = {})
+    }
+}
+
+@Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun DeleteConfirmDialogDarkPreview() {
+    StudentRecordsTheme(darkTheme = true) {
+        DeleteConfirmDialog(studentName = "Juan Dela Cruz", onConfirm = {}, onDismiss = {})
+    }
 }
