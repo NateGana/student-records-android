@@ -38,3 +38,11 @@ A CRUD app (Create, Read, Update, Delete) for student records: name, course and 
 ## Screenshot
 
 Screenshot will be added once the app works.
+
+## Sample Data
+
+When the app is first installed, the database is created with 5 sample students (Juan Dela Cruz, Maria Santos, Pedro Reyes, Ana Garcia and Jose Rizal) so testers have records to search, edit and delete. If the database structure changes, uninstall the old app from the phone or emulator first.
+
+## Gradle Setup
+
+Room 2.8.5 and KSP 2.3.13 are added through the version catalog in `gradle/libs.versions.toml`. Only the Team Leader changes Gradle files.
