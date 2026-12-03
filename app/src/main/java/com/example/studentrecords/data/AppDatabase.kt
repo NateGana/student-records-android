@@ -18,6 +18,7 @@ abstract class AppDatabase : RoomDatabase() {
         // It inserts 5 sample students so testers start with data.
         private val sampleDataCallback = object : RoomDatabase.Callback() {
             override fun onCreate(db: SupportSQLiteDatabase) {
+                // NOTE: table and column names here must match Student.kt (students: name, course, yearLevel).
                 super.onCreate(db)
                 db.execSQL(
                     "INSERT INTO students (name, course, yearLevel) VALUES " +
