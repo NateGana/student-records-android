@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(entities = [Student::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
@@ -13,13 +14,31 @@ abstract class AppDatabase : RoomDatabase() {
     companion object {
         @Volatile private var INSTANCE: AppDatabase? = null
 
+        // Runs only once, when the database file is first created.
+        // It inserts 5 sample students so testers start with data.
+        private val sampleDataCallback = object : RoomDatabase.Callback() {
+            override fun onCreate(db: SupportSQLiteDatabase) {
+                super.onCreate(db)
+                db.execSQL(
+                    "INSERT INTO students (name, course, yearLevel) VALUES " +
+                            "('Juan Dela Cruz', 'BSIT', 1), " +
+                            "('Maria Santos', 'BSCS', 2), " +
+                            "('Pedro Reyes', 'BSIT', 3), " +
+                            "('Ana Garcia', 'BSIS', 4), " +
+                            "('Jose Rizal', 'BSIT', 5)"
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "student_records.db"
-                ).build().also { INSTANCE = it }
+                )
+                    .addCallback(sampleDataCallback)
+                    .build().also { INSTANCE = it }
             }
     }
 }
